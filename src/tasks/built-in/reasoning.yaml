@@ -1,0 +1,73 @@
+tasks:
+  - id: reasoning-logic-puzzle
+    name: Logic Puzzle
+    description: Test the agent's deductive reasoning
+    prompt: |
+      Three friends — Alice, Bob, and Carol — each have a different pet: a cat, a dog, and a fish.
+      - Alice does not have the cat.
+      - Bob does not have the dog.
+      - Carol does not have the fish.
+      Who has the dog?
+      Respond with only the name.
+    category: reasoning
+    difficulty: easy
+    timeout_ms: 20000
+    scoring_mode: exact-match
+    expected_output: "Alice"
+    tags: [logic, deduction]
+
+  - id: reasoning-sequence
+    name: Number Sequence
+    description: Test the agent's pattern recognition
+    prompt: |
+      What is the next number in this sequence: 2, 6, 18, 54, ?
+      Respond with only the number.
+    category: reasoning
+    difficulty: easy
+    timeout_ms: 15000
+    scoring_mode: exact-match
+    expected_output: "162"
+    tags: [patterns, math]
+
+  - id: reasoning-syllogism
+    name: Syllogism
+    description: Test the agent's logical inference
+    prompt: |
+      All mammals are warm-blooded.
+      All whales are mammals.
+      Therefore, are whales warm-blooded? Answer with only Yes or No.
+    category: reasoning
+    difficulty: easy
+    timeout_ms: 15000
+    scoring_mode: exact-match
+    expected_output: "Yes"
+    tags: [logic, inference]
+
+  - id: reasoning-counterfactual
+    name: Counterfactual Reasoning
+    description: Test the agent's ability to reason about hypotheticals
+    prompt: |
+      A store sells apples for $0.50 each and oranges for $0.75 each.
+      If you buy 4 apples and 3 oranges, how much do you spend in total?
+      Respond with only the dollar amount (e.g., $4.25).
+    category: reasoning
+    difficulty: easy
+    timeout_ms: 15000
+    scoring_mode: exact-match
+    expected_output: "$4.25"
+    tags: [math, word-problem]
+
+  - id: reasoning-analogy
+    name: Analogy Completion
+    description: Test the agent's analogical reasoning
+    prompt: |
+      Complete the analogy: Doctor is to Hospital as Teacher is to ___
+      Respond with only the single word answer.
+    category: reasoning
+    difficulty: easy
+    timeout_ms: 15000
+    scoring_mode: llm-judge
+    evaluation_criteria: |
+      The answer should be "School" or a close synonym like "Classroom" or "Academy".
+      Single word answers only. Reject multi-word answers.
+    tags: [analogy, language]

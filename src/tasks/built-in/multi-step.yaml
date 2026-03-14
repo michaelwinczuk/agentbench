@@ -1,0 +1,116 @@
+tasks:
+  - id: multi-step-data-pipeline
+    name: Data Transformation Pipeline
+    description: Test the agent's ability to perform multi-step data transformations
+    prompt: |
+      Perform the following steps on this data and show the final result only:
+
+      Data: ["apple", "banana", "cherry", "date", "elderberry"]
+
+      Steps:
+      1. Filter to only fruits with more than 5 characters
+      2. Convert each to uppercase
+      3. Sort alphabetically
+      4. Join with " | " separator
+
+      Respond with only the final joined string.
+    category: multi-step
+    difficulty: easy
+    timeout_ms: 20000
+    scoring_mode: exact-match
+    expected_output: "BANANA | CHERRY | ELDERBERRY"
+    tags: [data-processing, strings]
+
+  - id: multi-step-calculation-chain
+    name: Chained Calculations
+    description: Test the agent's ability to chain multiple calculations
+    prompt: |
+      Solve this step by step:
+      1. Start with 100
+      2. Add 50% of 100 to it
+      3. Subtract 25
+      4. Multiply by 2
+      5. Divide by 5
+
+      Respond with only the final number.
+    category: multi-step
+    difficulty: easy
+    timeout_ms: 15000
+    scoring_mode: exact-match
+    expected_output: "65"
+    tags: [math, arithmetic]
+
+  - id: multi-step-text-analysis
+    name: Text Analysis Pipeline
+    description: Test the agent's ability to analyze text through multiple steps
+    prompt: |
+      Analyze this sentence through these steps and report only the final answer:
+
+      Sentence: "The quick brown fox jumps over the lazy dog"
+
+      1. Count the total number of words
+      2. Count words with more than 3 letters
+      3. Calculate what percentage of words have more than 3 letters (round to nearest whole number)
+
+      Respond with only: "X%" where X is the percentage.
+    category: multi-step
+    difficulty: medium
+    timeout_ms: 20000
+    scoring_mode: exact-match
+    expected_output: "67%"
+    tags: [text-analysis, math]
+
+  - id: multi-step-planning
+    name: Task Planning
+    description: Test the agent's ability to break down and plan a complex task
+    prompt: |
+      You need to plan a dinner party for 8 people with a $200 budget.
+      Create a structured plan with exactly these 4 sections:
+      1. Menu (3 courses)
+      2. Shopping list (top 5 items with estimated costs)
+      3. Timeline (3 key preparation steps with times)
+      4. Budget breakdown (how you'd allocate the $200)
+
+      Be specific and practical.
+    category: multi-step
+    difficulty: hard
+    timeout_ms: 60000
+    scoring_mode: llm-judge
+    evaluation_criteria: |
+      The response must have all 4 sections clearly labeled.
+      The menu must have 3 courses (appetizer, main, dessert or similar).
+      The shopping list must have 5 items with cost estimates.
+      The timeline must have 3 steps with specific times.
+      The budget breakdown must sum to approximately $200.
+      The plan must be realistic and practical.
+    tags: [planning, organization]
+
+  - id: multi-step-code-review
+    name: Code Review and Fix
+    description: Test the agent's ability to review and fix code
+    prompt: |
+      Review this Python function, identify the bugs, and provide the fixed version:
+
+      ```python
+      def calculate_average(numbers):
+          total = 0
+          for num in numbers:
+              total =+ num  # bug 1
+          return total / len(numbers)  # bug 2: no empty list check
+      ```
+
+      Respond with:
+      1. Bug descriptions (one line each)
+      2. The fixed function code
+    category: multi-step
+    difficulty: medium
+    timeout_ms: 45000
+    scoring_mode: llm-judge
+    evaluation_criteria: |
+      The response must identify both bugs:
+      1. =+ should be += (assignment instead of addition)
+      2. Division by zero when list is empty
+      The fixed function must use += correctly.
+      The fixed function must handle empty lists (return 0, None, or raise ValueError).
+      The code must be syntactically valid Python.
+    tags: [python, debugging, code-review]

@@ -1,0 +1,58 @@
+tasks:
+  - id: tool-use-calculator
+    name: Basic Calculator
+    description: Test the agent's ability to perform arithmetic calculations
+    prompt: |
+      Calculate the result of: (144 / 12) * 7 + 33 - 5
+      Respond with only the numeric answer.
+    category: tool-use
+    difficulty: easy
+    timeout_ms: 15000
+    scoring_mode: exact-match
+    expected_output: "112"
+    tags: [math, arithmetic]
+
+  - id: tool-use-unit-conversion
+    name: Unit Conversion
+    description: Test the agent's ability to convert between units
+    prompt: |
+      Convert 72 degrees Fahrenheit to Celsius.
+      Use the formula: C = (F - 32) × 5/9
+      Round to 1 decimal place. Respond with only the number followed by °C.
+    category: tool-use
+    difficulty: easy
+    timeout_ms: 15000
+    scoring_mode: regex-match
+    expected_pattern: "22\\.2\\s*°?C"
+    tags: [math, conversion]
+
+  - id: tool-use-json-parse
+    name: JSON Data Extraction
+    description: Test the agent's ability to extract data from JSON
+    prompt: |
+      Given this JSON: {"users": [{"name": "Alice", "age": 30}, {"name": "Bob", "age": 25}]}
+      What is the average age of the users?
+      Respond with only the number.
+    category: tool-use
+    difficulty: easy
+    timeout_ms: 15000
+    scoring_mode: exact-match
+    expected_output: "27.5"
+    tags: [json, data-extraction]
+
+  - id: tool-use-regex-extract
+    name: Pattern Extraction
+    description: Test the agent's ability to extract patterns from text
+    prompt: |
+      Extract all email addresses from this text:
+      "Contact us at support@example.com or sales@company.org for help. Spam goes to noreply@test.io"
+      List them one per line, in the order they appear.
+    category: tool-use
+    difficulty: medium
+    timeout_ms: 20000
+    scoring_mode: llm-judge
+    evaluation_criteria: |
+      The response should contain exactly three email addresses:
+      support@example.com, sales@company.org, and noreply@test.io.
+      They should appear in that order, one per line.
+    tags: [regex, text-processing]

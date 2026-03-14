@@ -1,0 +1,83 @@
+tasks:
+  - id: research-summarize
+    name: Text Summarization
+    description: Test the agent's ability to summarize information
+    prompt: |
+      Summarize the following text in exactly 2 sentences:
+
+      "The transformer architecture, introduced in the 2017 paper 'Attention Is All You Need' by
+      Vaswani et al., revolutionized natural language processing. Unlike previous recurrent neural
+      networks that processed sequences step-by-step, transformers use self-attention mechanisms
+      to process all tokens in parallel. This parallelization enabled training on much larger
+      datasets and led to the development of large language models like BERT, GPT, and T5.
+      Today, transformers are the dominant architecture for NLP tasks and have expanded into
+      computer vision, audio processing, and multimodal AI."
+    category: research
+    difficulty: easy
+    timeout_ms: 30000
+    scoring_mode: llm-judge
+    evaluation_criteria: |
+      The summary must be exactly 2 sentences.
+      It must mention the transformer architecture and the year 2017 or the paper title.
+      It must mention the key innovation (self-attention or parallel processing).
+      It must be accurate and not introduce false information.
+    tags: [summarization, nlp]
+
+  - id: research-fact-extraction
+    name: Fact Extraction
+    description: Test the agent's ability to extract specific facts
+    prompt: |
+      From the following passage, extract the three most important numerical facts:
+
+      "Python was created by Guido van Rossum and first released in 1991. As of 2024, it is
+      consistently ranked as the most popular programming language. The Python Package Index (PyPI)
+      hosts over 500,000 packages. Python 3.0 was released in 2008 and is not backward compatible
+      with Python 2. The language emphasizes code readability with its use of significant whitespace."
+
+      List each fact on a new line starting with a dash.
+    category: research
+    difficulty: easy
+    timeout_ms: 20000
+    scoring_mode: llm-judge
+    evaluation_criteria: |
+      The response must list exactly 3 numerical facts.
+      Each fact should be on its own line starting with a dash.
+      Valid facts include: first released in 1991, over 500,000 PyPI packages, Python 3.0 released in 2008.
+      The facts must be accurate based on the passage.
+    tags: [extraction, facts]
+
+  - id: research-comparison
+    name: Comparative Analysis
+    description: Test the agent's ability to compare and contrast
+    prompt: |
+      Compare REST and GraphQL APIs in exactly 3 bullet points.
+      Focus on the most important practical differences for a developer choosing between them.
+      Format: start each bullet with "- "
+    category: research
+    difficulty: medium
+    timeout_ms: 30000
+    scoring_mode: llm-judge
+    evaluation_criteria: |
+      The response must have exactly 3 bullet points starting with "- ".
+      Each bullet must describe a meaningful, accurate difference between REST and GraphQL.
+      Valid points include: over/under-fetching, multiple endpoints vs single endpoint,
+      strongly typed schema, versioning, tooling, learning curve.
+    tags: [comparison, apis, web]
+
+  - id: research-definition
+    name: Technical Definition
+    description: Test the agent's ability to explain technical concepts
+    prompt: |
+      Define "retrieval-augmented generation" (RAG) in 2-3 sentences suitable for a
+      software developer who is new to AI. Be precise and practical.
+    category: research
+    difficulty: easy
+    timeout_ms: 20000
+    scoring_mode: llm-judge
+    evaluation_criteria: |
+      The definition must be 2-3 sentences long.
+      It must explain that RAG combines a retrieval step (fetching relevant documents)
+      with a generation step (LLM producing output).
+      It must be accurate and accessible to a developer new to AI.
+      It should not use jargon without explanation.
+    tags: [definitions, ai, rag]

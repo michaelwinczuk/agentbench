@@ -1,0 +1,79 @@
+tasks:
+  - id: code-gen-fizzbuzz
+    name: FizzBuzz
+    description: Test the agent's ability to write basic code
+    prompt: |
+      Write a JavaScript function called `fizzBuzz` that takes a number n and returns:
+      - "FizzBuzz" if n is divisible by both 3 and 5
+      - "Fizz" if n is divisible by 3
+      - "Buzz" if n is divisible by 5
+      - The number as a string otherwise
+      Return only the function code, no explanation.
+    category: code-gen
+    difficulty: easy
+    timeout_ms: 30000
+    scoring_mode: llm-judge
+    evaluation_criteria: |
+      The response must contain a valid JavaScript function named fizzBuzz.
+      It must correctly handle all four cases: FizzBuzz (15), Fizz (3), Buzz (5), and number (7).
+      The function should use proper conditional logic.
+    tags: [javascript, functions]
+
+  - id: code-gen-palindrome
+    name: Palindrome Check
+    description: Test the agent's ability to implement string algorithms
+    prompt: |
+      Write a Python function called `is_palindrome` that returns True if a string is a palindrome
+      (reads the same forwards and backwards, ignoring case and spaces), False otherwise.
+      Return only the function code.
+    category: code-gen
+    difficulty: easy
+    timeout_ms: 30000
+    scoring_mode: llm-judge
+    evaluation_criteria: |
+      The response must contain a valid Python function named is_palindrome.
+      It must handle case-insensitivity and spaces correctly.
+      "racecar" → True, "A man a plan a canal Panama" → True, "hello" → False.
+    tags: [python, strings, algorithms]
+
+  - id: code-gen-api-fetch
+    name: API Fetch Function
+    description: Test the agent's ability to write async API code
+    prompt: |
+      Write a TypeScript async function called `fetchUser` that:
+      1. Takes a userId: number parameter
+      2. Fetches from https://jsonplaceholder.typicode.com/users/{userId}
+      3. Returns the user's name and email as { name: string, email: string }
+      4. Throws an error if the request fails
+      Return only the function code with proper TypeScript types.
+    category: code-gen
+    difficulty: medium
+    timeout_ms: 45000
+    scoring_mode: llm-judge
+    evaluation_criteria: |
+      The response must contain a valid TypeScript async function named fetchUser.
+      It must use fetch() or a similar HTTP client.
+      It must have proper TypeScript types for the parameter and return value.
+      It must include error handling for failed requests.
+    tags: [typescript, async, api]
+
+  - id: code-gen-sql-query
+    name: SQL Query Writing
+    description: Test the agent's ability to write SQL queries
+    prompt: |
+      Write a SQL query to find the top 3 customers by total order value from these tables:
+      - customers (id, name, email)
+      - orders (id, customer_id, total_amount, created_at)
+      Return customer name and their total order value, ordered by total descending.
+      Return only the SQL query.
+    category: code-gen
+    difficulty: medium
+    timeout_ms: 30000
+    scoring_mode: llm-judge
+    evaluation_criteria: |
+      The SQL query must JOIN customers and orders tables.
+      It must use GROUP BY customer_id or customer name.
+      It must use SUM(total_amount) or equivalent aggregation.
+      It must use ORDER BY total DESC and LIMIT 3.
+      The query must be syntactically valid SQL.
+    tags: [sql, databases, aggregation]
